@@ -3,13 +3,13 @@
 **BMI, Grundumsatz und täglicher Energiebedarf für die Pflegeausbildung — Werte einstellen, Ergebnis und Rechenweg live mitsehen**
 
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE) [![Inhalte: CC BY-SA 4.0](https://img.shields.io/badge/Inhalte-CC%20BY--SA%204.0-blue.svg)](LICENSE-CONTENT.md)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blue)](https://florianloyns.github.io/bmi-tagesbedarf/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blue)](https://florianloyns.com/bmi-tagesbedarf/)
 ![Keine Abhängigkeiten](https://img.shields.io/badge/Abh%C3%A4ngigkeiten-keine-brightgreen)
 ![PWA](https://img.shields.io/badge/PWA-offline--f%C3%A4hig-teal)
 
 Eine browser-basierte App für Pflege-Auszubildende: Body-Mass-Index, Grundumsatz und Tagesbedarf live berechnen. Slider verschieben, fertig — Ergebnis und Rechenweg erscheinen direkt darunter.
 
-**[Jetzt rechnen](https://florianloyns.github.io/bmi-tagesbedarf/)**
+**[Jetzt rechnen](https://florianloyns.com/bmi-tagesbedarf/)**
 
 ## Was die App rechnet
 
