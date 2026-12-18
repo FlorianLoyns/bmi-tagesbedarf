@@ -574,6 +574,11 @@ details.explainer .explainer-body code { color: var(--ink); }
 .footer a { display: inline-block; padding: 15px 8px; }
 :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .bmi-marker { transition: none; } }
+
+/* Hinweis als Karte mit Überschrift (Hausstandard) */
+.note-card { display: block; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; text-align: left; }
+.note-title { margin: 0 0 4px; font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.note-body { font-size: 13px; line-height: 1.55; color: var(--body); margin: 0; }
 </style>
 <script type="application/ld+json">
 {
@@ -749,10 +754,8 @@ details.explainer .explainer-body code { color: var(--ink); }
 
   <!-- Praxis-Hinweis -->
   <div class="note-card">
-    <div class="note-icon">i</div>
-    <div class="note-body">
-      <strong>Zum Lernen, keine Ernährungsberatung.</strong> Die Werte sind Richtwerte für gesunde Erwachsene. Der BMI ist nur ein Anhaltswert: Ödeme oder viel Muskelmasse verfälschen ihn, und nach einer Amputation muss das Gewicht korrigiert werden. Für mobile pflegebedürftige Menschen gilt als Faustregel ein Energiebedarf von 30 kcal je kg Körpergewicht. Bei Krankheit kann der Bedarf deutlich abweichen. BMI-Kategorien, Altersempfehlungen (National Research Council, vom MDS empfohlen), PAL-Werte der DGE und Faustregel nach I care Pflege (Thieme 2025), S. 503 und 512–513.
-    </div>
+    <p class="note-title">Zum Lernen, keine Ernährungsberatung</p>
+    <p class="note-body">Die Werte sind Richtwerte für gesunde Erwachsene. Der BMI ist nur ein Anhaltswert: Ödeme oder viel Muskelmasse verfälschen ihn, und nach einer Amputation muss das Gewicht korrigiert werden. Für mobile pflegebedürftige Menschen gilt als Faustregel ein Energiebedarf von 30 kcal je kg Körpergewicht. Bei Krankheit kann der Bedarf deutlich abweichen. BMI-Kategorien, Altersempfehlungen (National Research Council, vom MDS empfohlen), PAL-Werte der DGE und Faustregel nach I care Pflege (Thieme 2025), S. 503 und 512–513.</p>
   </div>
 
   <!-- Footer -->

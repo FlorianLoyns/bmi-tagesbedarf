@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bmi-tagesbedarf-v4';
+const CACHE_NAME = 'bmi-tagesbedarf-v5';
 const ASSETS = [
   './',
   './index.html',
