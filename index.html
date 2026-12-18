@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0d7377">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://florianloyns.com/bmi-tagesbedarf/">
 <meta property="og:title" content="BMI &amp; Tagesbedarf">
 <meta property="og:description" content="BMI und täglichen Energiebedarf berechnen: Grundumsatz nach Mifflin-St Jeor, Aktivität als PAL-Wert nach DGE. Für die Pflegeausbildung.">
-<meta property="og:image" content="https://florianloyns.com/bmi-tagesbedarf/og-image.png">
+<meta property="og:image" content="https://florianloyns.com/bmi-tagesbedarf/og-image-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -520,6 +520,60 @@ details.explainer .explainer-body code {
 .footer a { color: var(--muted); text-decoration: none; transition: opacity .15s; }
 .footer a:hover { opacity: .65; }
 .footer-sep { margin: 0 6px; opacity: .5; }
+
+/* ===== Überarbeitung: Kopf, Ergebnis oben, Lesbarkeit ===== */
+:root { --muted: #566565; }
+@media (prefers-color-scheme: dark) { html:not(.light) { --muted: #93a3a2; } }
+html.dark { --muted: #93a3a2; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 20px; }
+.topbar-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.topbar-icon { width: 44px; height: 44px; border-radius: 12px; flex: none; }
+.topbar-title h1 { margin: 0; font-size: 22px; color: var(--ink); letter-spacing: -.015em; line-height: 1.1; white-space: nowrap; }
+.topbar-title p { margin: 4px 0 0; font-size: 13px; color: var(--muted); line-height: 1.3; }
+@media (max-width: 380px) { .topbar-title h1 { font-size: 19px; } }
+.icon-btn { width: 44px; height: 44px; }
+.summary { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 0; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 6px; }
+.sum-item { padding: 0 10px; min-width: 0; }
+.sum-item + .sum-item { border-left: 1px solid var(--border); }
+.sum-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+.sum-num { font-size: 26px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.sum-sub { font-size: 12px; color: var(--body); line-height: 1.3; display: flex; align-items: center; gap: 5px; min-height: 32px; }
+.sum-sub .bmi-cat-dot { flex: none; }
+@media (max-width: 640px) { .summary { position: sticky; top: 8px; z-index: 5; box-shadow: 0 6px 18px rgba(0,0,0,.10); } }
+@media (max-width: 345px) { .sum-num { font-size: 22px; } .sum-item { padding: 0 7px; } }
+.input-block label { font-size: 13px; text-transform: none; letter-spacing: 0; color: var(--body); }
+.input-block .out { font-size: 15px; }
+.input-block .out small { font-size: 12px; }
+.pal-text { margin: 2px 0 0; font-size: 13px; color: var(--muted); line-height: 1.4; min-height: 37px; }
+input[type=range] { height: 44px; border-radius: 0; background: linear-gradient(var(--border), var(--border)) center / 100% 4px no-repeat; }
+.chip { min-height: 44px; font-size: 14px; }
+.bmi-head { padding-left: 0; margin-bottom: 10px; }
+h2.bmi-label { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+.bmi-scale-wrap { position: relative; margin: 8px 0 6px; }
+.bmi-scale { margin: 0; }
+.bmi-marker { top: -5px; bottom: -5px; width: 4px; margin-left: -2px; }
+.bmi-ticks { position: relative; display: block; height: 18px; font-size: 12px; margin-bottom: 8px; }
+.bmi-ticks span { position: absolute; top: 0; transform: translateX(-50%); }
+.bmi-ticks span:first-child { transform: none; }
+.bmi-ticks span:last-child { transform: translateX(-100%); }
+.bmi-age { margin: 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.5; color: var(--body); min-height: 55px; }
+.bmi-age:empty { display: none; }
+.bmi-age strong { color: var(--ink); font-weight: 700; }
+.bmi-more { margin-top: 6px; }
+.bmi-more summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; font-size: 14px; font-weight: 600; color: var(--ink); }
+.bmi-more summary::-webkit-details-marker { display: none; }
+.bmi-more summary .chev { font-size: 22px; color: var(--muted); font-weight: 300; line-height: 1; transition: transform .2s; }
+.bmi-more[open] summary .chev { transform: rotate(45deg); }
+.bmi-legend { font-size: 13px; margin-top: 2px; }
+.bmi-more-note { margin: 12px 0 0; font-size: 13px; line-height: 1.55; color: var(--body); }
+.bmi-more-note strong { color: var(--ink); font-weight: 600; }
+.learn-card { padding: 14px 16px; }
+details.explainer summary { min-height: 48px; font-size: 14px; }
+details.explainer .explainer-body code { color: var(--ink); }
+.footer { font-size: 12px; }
+.footer a { display: inline-block; padding: 15px 8px; }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .bmi-marker { transition: none; } }
 </style>
 <script type="application/ld+json">
 {
@@ -563,27 +617,45 @@ details.explainer .explainer-body code {
   "url": "https://florianloyns.com/"
  },
  "learningResourceType": "Interaktive Übung",
- "image": "https://florianloyns.com/bmi-tagesbedarf/og-image.png"
+ "image": "https://florianloyns.com/bmi-tagesbedarf/og-image-2.png"
 }
 </script>
 </head>
 <body>
 <div class="app">
 
-  <!-- Intro -->
-  <div style="padding-top: 24px; position: relative;">
-    <h1 style="margin:0; padding-right: 50px; font-size:22px; color:var(--ink); letter-spacing:-.015em; line-height:1.1;">BMI &amp; Tagesbedarf</h1>
-    <p style="margin:5px 0 0; padding-right: 50px; font-size:13px; color:var(--muted); line-height:1.3;">Werte einstellen, Ergebnis und Rechenweg live mitsehen.</p>
-    <button class="icon-btn" id="theme-btn" aria-label="Farbschema umschalten" style="position: absolute; top: 24px; right: 0;">
+  <!-- Kopf -->
+  <div class="topbar">
+    <div class="topbar-brand">
+      <img class="topbar-icon" src="icon.svg" alt="" width="44" height="44">
+      <div class="topbar-title">
+        <h1>BMI &amp; Tagesbedarf</h1>
+        <p>Werte einstellen, Ergebnis mitsehen</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="theme-btn" aria-label="Farbschema umschalten">
       <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
       <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
   </div>
 
-  <!-- Was ist das? -->
-  <div class="learn-card" id="learn-card">
-    <button class="learn-card-close" id="learn-close" aria-label="Hinweis schließen">✕</button>
-    <strong>Was rechnen wir hier?</strong> Der <strong>BMI</strong> ordnet Gewicht und Körpergröße grob in Gewichtskategorien ein. Der <strong>Grundumsatz</strong> ist die Energie, die der Körper in völliger Ruhe verbraucht. Der <strong>Tagesbedarf</strong> rechnet die Alltags-Aktivität dazu — also der reale Energiebedarf im Alltag.
+  <!-- Ergebnis: steht oben und bleibt beim Einstellen sichtbar -->
+  <div class="summary" aria-live="polite">
+    <div class="sum-item">
+      <div class="sum-label">BMI</div>
+      <div class="sum-num" id="bmi-val">25,9</div>
+      <div class="sum-sub"><span class="bmi-cat-dot" id="bmi-dot"></span><span id="bmi-cat">Normalgewicht</span></div>
+    </div>
+    <div class="sum-item">
+      <div class="sum-label">Grundumsatz</div>
+      <div class="sum-num" id="bmr-val">1.427</div>
+      <div class="sum-sub">kcal am Tag</div>
+    </div>
+    <div class="sum-item">
+      <div class="sum-label">Tagesbedarf</div>
+      <div class="sum-num" id="tdee-val">2.282</div>
+      <div class="sum-sub">kcal am Tag</div>
+    </div>
   </div>
 
   <!-- Eingaben -->
@@ -609,15 +681,16 @@ details.explainer .explainer-body code {
         <input type="range" id="weight" min="40" max="160" value="75" step="1">
       </div>
       <div class="input-block full">
-        <label>Aktivität (PAL) <span class="out" id="pal-out">1,6 <small>Pflegealltag</small></span></label>
-        <input type="range" id="pal" min="12" max="22" value="16" step="1">
+        <label>Aktivität (PAL) <span class="out" id="pal-out">1,6</span></label>
+        <input type="range" id="pal" min="12" max="24" value="16" step="1">
+        <p class="pal-text" id="pal-text"></p>
       </div>
     </div>
   </div>
 
   <!-- Erklärung -->
   <details class="explainer">
-    <summary>Wie wird gerechnet? <span class="chev">+</span></summary>
+    <summary>Wie wird gerechnet? <span class="chev" aria-hidden="true">+</span></summary>
     <div class="explainer-body">
       <h4>BMI</h4>
       <p>Der BMI vergleicht Gewicht und Körpergröße und ordnet das Verhältnis grob in Gewichtskategorien ein. Aus Gewicht und Größe lässt er sich so berechnen:</p>
@@ -625,45 +698,38 @@ details.explainer .explainer-body code {
       <p><code id="bmi-formula">75 ÷ 1,70² = 25,9</code></p>
 
       <h4>Grundumsatz</h4>
-      <p>Der Grundumsatz ist die Energie, die der Körper in völliger Ruhe für Atmung, Kreislauf und Organfunktionen verbraucht. Die Mifflin-St-Jeor-Formel (1990) berücksichtigt biologisches Geschlecht, Gewicht, Größe und Alter:</p>
+      <p>Der Grundumsatz ist die Energie, die der Körper in völliger Ruhe für Atmung, Kreislauf und Organfunktionen verbraucht. Die Mifflin-St-Jeor-Formel (1990) berücksichtigt biologisches Geschlecht, Gewicht, Größe und Alter. Lehrbücher nennen auch die Harris-Benedict-Formel und die Formel der DGE. Die Ergebnisse weichen etwas voneinander ab.</p>
       <p id="bmr-formel-name"><strong>Grundumsatz (Frauen)</strong> = 10 × kg + 6,25 × cm − 5 × Alter − 161</p>
       <p><code id="bmr-formula"></code></p>
 
       <h4>Tagesbedarf</h4>
-      <p>Der Tagesbedarf ist die Energie, die im Alltag tatsächlich gebraucht wird. Dafür wird der Grundumsatz mit dem PAL-Faktor (Physical Activity Level) multipliziert: 1,2 bettlägerig · 1,4 sitzend · 1,6 Pflegealltag · 1,8 stehend · 2,0+ körperlich schwer.</p>
+      <p>Der Tagesbedarf ist die Energie, die im Alltag tatsächlich gebraucht wird. Dafür wird der Grundumsatz mit dem PAL-Wert (Physical Activity Level) multipliziert. Die DGE nennt: 1,2–1,3 nur sitzend oder liegend, zum Beispiel bettlägerige Menschen · 1,4–1,5 sitzende Tätigkeit · 1,6–1,7 sitzend, zeitweise gehend und stehend · 1,8–1,9 überwiegend gehend und stehend, zum Beispiel Pflegefachpersonen · 2,0–2,4 körperlich anstrengende Arbeit.</p>
       <p><strong>Tagesbedarf</strong> = Grundumsatz × PAL</p>
       <p><code id="tdee-formula"></code></p>
     </div>
   </details>
 
-  <!-- BMI Card -->
+  <!-- BMI-Skala -->
   <div class="bmi-card">
-    <button type="button" class="info-btn" id="bmi-info-btn" aria-expanded="false" aria-controls="bmi-info-pop" aria-label="BMI-Skala anzeigen">i</button>
     <div class="bmi-head">
-      <span class="bmi-label">Body-Mass-Index</span>
-      <div class="bmi-value-wrap">
-        <span class="bmi-value" id="bmi-val">25,9</span>
-        <span class="bmi-value-unit">kg/m²</span>
-      </div>
+      <h2 class="bmi-label">BMI-Skala nach WHO</h2>
     </div>
-    <div class="bmi-scale">
-      <div class="bmi-scale-seg" style="flex:18.5; background:var(--bmi-blue);"></div>
-      <div class="bmi-scale-seg" style="flex:6.5; background:var(--bmi-green);"></div>
-      <div class="bmi-scale-seg" style="flex:5; background:var(--bmi-amber);"></div>
-      <div class="bmi-scale-seg" style="flex:5; background:var(--bmi-orange);"></div>
-      <div class="bmi-scale-seg" style="flex:5; background:var(--bmi-red);"></div>
+    <div class="bmi-scale-wrap">
+      <div class="bmi-scale">
+        <div class="bmi-scale-seg" style="flex:2.5; background:var(--bmi-blue);"></div>
+        <div class="bmi-scale-seg" style="flex:6.5; background:var(--bmi-green);"></div>
+        <div class="bmi-scale-seg" style="flex:5; background:var(--bmi-amber);"></div>
+        <div class="bmi-scale-seg" style="flex:5; background:var(--bmi-orange);"></div>
+        <div class="bmi-scale-seg" style="flex:5; background:var(--bmi-red);"></div>
+      </div>
       <div class="bmi-marker" id="bmi-marker"></div>
     </div>
-    <div class="bmi-ticks">
-      <span>16</span><span>18,5</span><span>25</span><span>30</span><span>35</span><span>40</span>
+    <div class="bmi-ticks" aria-hidden="true">
+      <span style="left:0%">16</span><span style="left:10.42%">18,5</span><span style="left:37.5%">25</span><span style="left:58.33%">30</span><span style="left:79.17%">35</span><span style="left:100%">40</span>
     </div>
-    <div class="bmi-cat-row">
-      <span class="bmi-cat-dot" id="bmi-dot"></span>
-      <span class="bmi-cat" id="bmi-cat">Normalgewicht</span>
-      <span class="bmi-cat-source">WHO-Klassifikation</span>
-    </div>
-    <div class="info-popover" id="bmi-info-pop" hidden>
-      <p style="margin:0;"><strong>WHO-Klassifikation</strong> für Erwachsene zwischen 18 und 65 Jahren:</p>
+    <p class="bmi-age" id="bmi-age"></p>
+    <details class="bmi-more">
+      <summary>Alle Kategorien anzeigen <span class="chev" aria-hidden="true">+</span></summary>
       <div class="bmi-legend">
         <div class="bmi-legend-row"><span class="bmi-legend-dot" style="background:var(--bmi-blue)"></span><span class="bmi-legend-range">unter 18,5</span><span class="bmi-legend-name">Untergewicht</span></div>
         <div class="bmi-legend-row"><span class="bmi-legend-dot" style="background:var(--bmi-green)"></span><span class="bmi-legend-range">18,5 – 24,9</span><span class="bmi-legend-name">Normalgewicht</span></div>
@@ -672,29 +738,20 @@ details.explainer .explainer-body code {
         <div class="bmi-legend-row"><span class="bmi-legend-dot" style="background:var(--bmi-red)"></span><span class="bmi-legend-range">35,0 – 39,9</span><span class="bmi-legend-name">Adipositas Grad II</span></div>
         <div class="bmi-legend-row"><span class="bmi-legend-dot" style="background:var(--bmi-darkred)"></span><span class="bmi-legend-range">ab 40,0</span><span class="bmi-legend-name">Adipositas Grad III</span></div>
       </div>
-      <p style="margin:12px 0 0;"><strong>Bei Senioren über 65:</strong> Der Normalbereich liegt höher — etwa 22–29 kg/m² (DGE-Empfehlungen variieren je nach Quelle). Ein BMI unter 22 ist im Alter ein Warnzeichen für Mangelernährung; leichtes Übergewicht wirkt eher schützend.</p>
-    </div>
+      <p class="bmi-more-note"><strong>Im Alter gelten höhere Werte.</strong> Empfohlener BMI nach Alter: 19–24 Jahre 19–24 · 25–34 Jahre 20–25 · 35–44 Jahre 21–26 · 45–54 Jahre 22–27 · 55–64 Jahre 23–28 · ab 65 Jahren 24–29. Ab 65 Jahren steigt das gesundheitliche Risiko bei einem BMI unter 24.</p>
+    </details>
   </div>
 
-  <!-- Energie-Karten -->
-  <div class="energy-grid">
-    <div class="energy-card">
-      <div class="energy-label">Grundumsatz</div>
-      <div><span class="energy-num" id="bmr-val">1.427</span><span class="energy-unit"> kcal</span></div>
-      <div class="energy-formula">Mifflin-St Jeor</div>
-    </div>
-    <div class="energy-card primary">
-      <div class="energy-label">Tagesbedarf</div>
-      <div><span class="energy-num" id="tdee-val">2.282</span><span class="energy-unit"> kcal</span></div>
-      <div class="energy-formula">Grundumsatz × PAL</div>
-    </div>
+  <!-- Was ist das? -->
+  <div class="learn-card">
+    <strong>Was rechnen wir hier?</strong> Der <strong>BMI</strong> setzt Gewicht und Körpergröße ins Verhältnis. Der <strong>Grundumsatz</strong> ist die Energie, die der Körper in völliger Ruhe verbraucht. Der <strong>Tagesbedarf</strong> rechnet die körperliche Aktivität dazu.
   </div>
 
   <!-- Praxis-Hinweis -->
   <div class="note-card">
     <div class="note-icon">i</div>
     <div class="note-body">
-      <strong>Lehr-Tool, keine Ernährungsberatung.</strong> Werte sind Richtwerte für gesunde Erwachsene. In der Pflege ist der BMI Teil klinischer Mangelernährungs-Screenings (NRS-2002, MNA-SF). Bei Krankheit, Tumorgeschehen, Wunden oder Fieber kann der reale Bedarf deutlich abweichen — dann gelten klinische Schätzformeln (z. B. 25–35 kcal/kg KG).
+      <strong>Zum Lernen, keine Ernährungsberatung.</strong> Die Werte sind Richtwerte für gesunde Erwachsene. Der BMI ist nur ein Anhaltswert: Ödeme oder viel Muskelmasse verfälschen ihn, und nach einer Amputation muss das Gewicht korrigiert werden. Für mobile pflegebedürftige Menschen gilt als Faustregel ein Energiebedarf von 30 kcal je kg Körpergewicht. Bei Krankheit kann der Bedarf deutlich abweichen. BMI-Kategorien, Altersempfehlungen (National Research Council, vom MDS empfohlen), PAL-Werte der DGE und Faustregel nach I care Pflege (Thieme 2025), S. 503 und 512–513.
     </div>
   </div>
 
@@ -716,42 +773,19 @@ if ('serviceWorker' in navigator) {
 }
 
 (function() {
-  const palInfo = {
-    12: ['1,2', 'bettlägerig'],
-    13: ['1,3', 'sitzend, kaum aktiv'],
-    14: ['1,4', 'sitzend'],
-    15: ['1,5', 'sitzend mit etwas Bewegung'],
-    16: ['1,6', 'Pflegealltag'],
-    17: ['1,7', 'stehend, gehend'],
-    18: ['1,8', 'stehend, körperlich aktiv'],
-    19: ['1,9', 'körperlich aktiv'],
-    20: ['2,0', 'körperlich schwer'],
-    21: ['2,1', 'körperlich sehr schwer'],
-    22: ['2,2', 'Leistungssport']
-  };
+  const palText = v =>
+    v <= 13 ? 'nur sitzend oder liegend, zum Beispiel bettlägerige Menschen' :
+    v <= 15 ? 'sitzende Tätigkeit, zum Beispiel im Büro' :
+    v <= 17 ? 'sitzend, zeitweise gehend und stehend, zum Beispiel Studierende' :
+    v <= 19 ? 'überwiegend gehend und stehend, zum Beispiel Pflegefachpersonen' :
+              'körperlich anstrengende Arbeit, zum Beispiel auf dem Bau';
+  // Empfohlener BMI nach Alter (National Research Council, vom MDS empfohlen; I care Pflege 2025, Tab. 18.12)
+  const ageBmi = a => a < 19 ? null : a <= 24 ? ['19–24', 19, 24] : a <= 34 ? ['25–34', 20, 25] : a <= 44 ? ['35–44', 21, 26] :
+                      a <= 54 ? ['45–54', 22, 27] : a <= 64 ? ['55–64', 23, 28] : ['ab 65', 24, 29];
 
   let sex = 'w';
   const $ = id => document.getElementById(id);
 
-  // Info-Karte schließen
-  (() => {
-    const card = $('learn-card');
-    if (!card) return;
-    try { if (localStorage.getItem('bmi-info-hidden') === '1') card.style.display = 'none'; } catch(e) {}
-    $('learn-close').addEventListener('click', () => {
-      const h = card.scrollHeight;
-      card.style.maxHeight = h + 'px';
-      requestAnimationFrame(() => {
-        card.style.maxHeight = '0';
-        card.style.opacity = '0';
-        card.style.paddingTop = '0';
-        card.style.paddingBottom = '0';
-        card.style.marginBottom = '0';
-      });
-      setTimeout(() => { card.style.display = 'none'; }, 380);
-      try { localStorage.setItem('bmi-info-hidden', '1'); } catch(e) {}
-    });
-  })();
 
   const fmt = n => Math.round(n).toLocaleString('de-DE');
   const fmt1 = n => n.toFixed(1).replace('.', ',');
@@ -780,22 +814,6 @@ if ('serviceWorker' in navigator) {
   });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeIcon);
 
-  // BMI Info-Popover Toggle
-  const bmiInfoBtn = $('bmi-info-btn');
-  const bmiInfoPop = $('bmi-info-pop');
-  bmiInfoBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const open = bmiInfoPop.hidden;
-    bmiInfoPop.hidden = !open;
-    bmiInfoBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('#bmi-info-pop, #bmi-info-btn')) {
-      bmiInfoPop.hidden = true;
-      bmiInfoBtn.setAttribute('aria-expanded', 'false');
-    }
-  });
-
   // Sex toggle
   document.querySelectorAll('.chip[data-sex]').forEach(b => {
     b.addEventListener('click', () => {
@@ -821,7 +839,8 @@ if ('serviceWorker' in navigator) {
     $('age-out').innerHTML = age + ' <small>Jahre</small>';
     $('height-out').innerHTML = h + ' <small>cm</small>';
     $('weight-out').innerHTML = w + ' <small>kg</small>';
-    $('pal-out').innerHTML = palInfo[palRaw][0] + ' <small>' + palInfo[palRaw][1] + '</small>';
+    $('pal-out').textContent = fmt1(pal);
+    $('pal-text').textContent = palText(palRaw);
 
     // BMI
     const bmi = w / Math.pow(h / 100, 2);
@@ -840,6 +859,12 @@ if ('serviceWorker' in navigator) {
     else                 { cat = 'Adipositas Grad III'; color = 'var(--bmi-darkred)'; }
     $('bmi-cat').textContent = cat;
     $('bmi-dot').style.background = color;
+    const rec = ageBmi(age);
+    if (!rec) { $('bmi-age').textContent = ''; }
+    else {
+      const where = bmi < rec[1] ? 'Der BMI liegt darunter.' : bmi > rec[2] ? 'Der BMI liegt darüber.' : 'Der BMI liegt in diesem Bereich.';
+      $('bmi-age').innerHTML = 'Empfohlen im Alter ' + (rec[0] === 'ab 65' ? 'ab 65 Jahren' : 'von ' + rec[0] + ' Jahren') + ': <strong>' + rec[1] + ' bis ' + rec[2] + '</strong>. ' + where;
+    }
 
     // BMR nach Mifflin-St Jeor
     const bmr = sex === 'm'

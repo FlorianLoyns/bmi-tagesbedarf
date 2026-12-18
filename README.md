@@ -19,11 +19,11 @@ Eine browser-basierte App für Pflege-Auszubildende: Body-Mass-Index, Grundumsat
 
 ## Didaktischer Aufbau
 
-Drei Eingabe-Slider (Alter, Größe, Gewicht), ein PAL-Slider mit Pflegealltag-Default und ein biologisches-Geschlecht-Toggle steuern alle drei Berechnungen gleichzeitig. Die WHO-BMI-Skala bewegt sich live mit. Die Erklärungs-Box zeigt Schritt für Schritt jede Formel — mit Bedeutungs-Satz in einfacher Sprache, abstrakter Formel und konkret eingesetzten Zahlen. Ein Info-Popover an der BMI-Karte enthält die komplette WHO-Klassifikation mit allen sechs Kategorien plus Senioren-Korrektur.
+Drei Eingabe-Slider (Alter, Größe, Gewicht), ein Regler für den PAL-Wert (1,2 bis 2,4 mit den Tätigkeitsbeispielen der DGE) und ein biologisches-Geschlecht-Toggle steuern alle drei Berechnungen gleichzeitig. Die WHO-BMI-Skala bewegt sich live mit. Die Erklärungs-Box zeigt Schritt für Schritt jede Formel — mit Bedeutungs-Satz in einfacher Sprache, abstrakter Formel und konkret eingesetzten Zahlen.
 
 ## Klinischer Bezug
 
-Der BMI ist Bestandteil der gängigen Mangelernährungs-Screenings **NRS-2002** und **MNA-SF**. Für Senioren über 65 gilt ein höherer Normalbereich (etwa 22–29 kg/m² nach DGE) — ein BMI unter 22 ist im Alter ein Warnzeichen für Mangelernährung.
+Der BMI ist Bestandteil der gängigen Mangelernährungs-Screenings **NRS-2002** und **MNA-SF**. Mit dem Alter gelten höhere Werte: Die App zeigt zum eingestellten Alter den empfohlenen BMI nach National Research Council (vom MDS empfohlen), ab 65 Jahren 24 bis 29. Quelle für Kategorien, Altersempfehlungen, PAL-Werte und die Faustregel 30 kcal je kg: I care Pflege (Thieme 2025), S. 503 und 512–513.
 
 ## Technik
 
